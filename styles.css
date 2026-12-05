@@ -230,6 +230,34 @@ body{
   object-position:center;
   filter:saturate(.88) contrast(1.08) brightness(.88);
 }
+
+/* Real stock handling video tile */
+.jv-g5{
+  grid-column:3;
+  grid-row:2/4;
+}
+.jv-masonry video{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#1c1d1a;
+}
+@media (max-width:960px){
+  .jv-g5{
+    grid-column:1;
+    grid-row:4;
+  }
+}
+@media (max-width:640px){
+  .jv-g5{
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .jv-masonry video{
+    height:460px;
+  }
+}
 @media (max-width:960px){
   .jv-app-photo{
     min-height:0;

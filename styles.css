@@ -226,7 +226,20 @@ body{
   background:#0b2f28;
 }
 .jv-app-photo img{
+  object-fit:contain;
+  object-position:center;
   filter:saturate(.88) contrast(1.08) brightness(.88);
+}
+@media (max-width:960px){
+  .jv-app-photo{
+    min-height:0;
+  }
+  .jv-app-photo img{
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:none;
+  }
 }
 
 /* Supply section: warehouse bag stock as background */

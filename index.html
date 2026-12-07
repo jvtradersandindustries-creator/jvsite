@@ -33,6 +33,8 @@
 <div class="jv-masonry"><figure class="jv-g1 jv-bulk-slider" data-bulk-slider>
 <div class="jv-bulk-track" data-bulk-track>
 <div class="jv-bulk-slide"><img src="/assets/gallery/bulk-stock-slider/bulk-warehouse-stock-01.webp" alt="JV TRADERS bulk warehouse cotton waste stock 1" width="728" height="1536" loading="eager" decoding="async"/></div>
+<div class="jv-bulk-slide"><video autoplay muted loop playsinline preload="metadata" aria-label="JV TRADERS warehouse stock video"><source src="/assets/videos/20241027_181559.mp4" type="video/mp4"/></video><span class="jv-bulk-video-label">Warehouse Stock</span></div>
+<div class="jv-bulk-slide"><video autoplay muted loop playsinline preload="metadata" aria-label="White Cotton Yarn video"><source src="/assets/videos/white-cotton-yarn-waste.mp4" type="video/mp4"/></video><span class="jv-bulk-video-label">White Cotton Yarn</span></div>
 <div class="jv-bulk-slide"><img src="/assets/gallery/bulk-stock-slider/bulk-warehouse-stock-02.webp" alt="JV TRADERS bulk warehouse cotton waste stock 2" width="728" height="1536" loading="lazy" decoding="async"/></div>
 <div class="jv-bulk-slide"><img src="/assets/gallery/bulk-stock-slider/bulk-warehouse-stock-03.webp" alt="JV TRADERS bulk warehouse cotton waste stock 3" width="1536" height="728" loading="lazy" decoding="async"/></div>
 <div class="jv-bulk-slide"><img src="/assets/gallery/bulk-stock-slider/bulk-warehouse-stock-04.webp" alt="JV TRADERS bulk warehouse cotton waste stock 4" width="1536" height="728" loading="lazy" decoding="async"/></div>
@@ -41,8 +43,6 @@
 <div class="jv-bulk-slide"><img src="/assets/gallery/bulk-stock-slider/bulk-warehouse-stock-07.webp" alt="JV TRADERS bulk warehouse cotton waste stock 7" width="1152" height="1536" loading="lazy" decoding="async"/></div>
 <div class="jv-bulk-slide"><img src="/assets/gallery/bulk-stock-slider/bulk-warehouse-stock-08.webp" alt="JV TRADERS bulk warehouse cotton waste stock 8" width="1536" height="686" loading="lazy" decoding="async"/></div>
 <div class="jv-bulk-slide"><img src="/assets/gallery/bulk-stock-slider/bulk-warehouse-stock-09.webp" alt="JV TRADERS bulk warehouse cotton waste stock 9" width="727" height="1536" loading="lazy" decoding="async"/></div>
-<div class="jv-bulk-slide"><video autoplay muted loop playsinline preload="metadata" aria-label="White Cotton Yarn video"><source src="/assets/videos/white-cotton-yarn-waste.mp4" type="video/mp4"/></video><span class="jv-bulk-video-label">White Cotton Yarn</span></div>
-<div class="jv-bulk-slide"><video autoplay muted loop playsinline preload="metadata" aria-label="JV TRADERS warehouse stock video"><source src="/assets/videos/20241027_181559.mp4" type="video/mp4"/></video><span class="jv-bulk-video-label">Warehouse Stock</span></div>
 </div>
 <button class="jv-bulk-arrow jv-bulk-prev" type="button" aria-label="Previous warehouse stock image" data-bulk-prev>‹</button>
 <button class="jv-bulk-arrow jv-bulk-next" type="button" aria-label="Next warehouse stock image" data-bulk-next>›</button>
@@ -157,13 +157,14 @@
     },{passive:true});
 
     function restart(){
-      if(timer) clearInterval(timer);
-      timer=setInterval(function(){go(index+1);},4500);
+      if(timer) clearTimeout(timer);
+      var delay=slides[index].querySelector('video')?15000:4500;
+      timer=setTimeout(function(){go(index+1);restart();},delay);
     }
     go(0,false);
     restart();
 
-    slider.addEventListener('mouseenter',function(){if(timer)clearInterval(timer);});
+    slider.addEventListener('mouseenter',function(){if(timer)clearTimeout(timer);});
     slider.addEventListener('mouseleave',restart);
   });
 })();

@@ -52,7 +52,6 @@ html{scroll-behavior:smooth;background:var(--jv-ivory);color-scheme:light}body{m
 .jv-colour-gallery-grid{columns:3 280px;column-gap:1rem}
 .jv-colour-gallery-grid figure{display:inline-block;width:100%;margin:0 0 1rem;break-inside:avoid;overflow:hidden;background:#fff;border:1px solid var(--jv-line)}
 .jv-colour-gallery-grid img{display:block;width:100%;height:auto;background:#fff;transition:transform .45s ease}
-.jv-colour-gallery-grid .jv-gallery-video video{display:block;width:100%;max-height:720px;height:auto;object-fit:contain;background:#fff}
 .jv-colour-gallery-grid figure:hover img{transform:scale(1.015)}
 .jv-colour-gallery-grid figcaption{padding:.8rem 1rem;border-top:1px solid var(--jv-line);font-family:"IBM Plex Mono",monospace;font-size:.69rem;font-weight:600;letter-spacing:.035em;text-transform:uppercase;color:var(--jv-charcoal)}
 @media(max-width:960px){.jv-colour-gallery-head{grid-template-columns:1fr;gap:1rem}.jv-colour-gallery-head .jv-eyebrow{grid-column:auto}.jv-colour-gallery-grid{columns:2 240px}}
@@ -77,6 +76,8 @@ html{scroll-behavior:smooth;background:var(--jv-ivory);color-scheme:light}body{m
 .jv-bulk-track{display:flex;width:100%;height:100%;overflow:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth}
 .jv-bulk-slide{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;background:#e9e7e1}
 .jv-bulk-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:none}
+.jv-bulk-slide video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#e9e7e1}
+.jv-bulk-video-label{position:absolute;left:1rem;bottom:1rem;padding:.55rem .7rem;color:#f4efe6;background:rgba(36,37,34,.82);font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.035em}
 .jv-bulk-slider:hover .jv-bulk-slide img{transform:none}
 .jv-bulk-arrow{position:absolute;top:50%;z-index:4;display:grid;place-items:center;width:42px;height:42px;margin:0;padding:0;transform:translateY(-50%);border:1px solid rgba(255,255,255,.7);border-radius:50%;color:#fff;background:rgba(20,20,20,.58);font-size:2rem;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
 .jv-bulk-prev{left:12px}.jv-bulk-next{right:12px}
